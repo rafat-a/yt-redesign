@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#E6E6E2;font-family:'Inter Tight',system-ui,sans-serif;color:#141414}
+a{color:#141414}a:hover{color:#C40024}
+button,input{font:inherit;color:inherit}
+h2{margin:0;font-size:20px;font-weight:500}
+h3{margin:0;font-size:15px;font-weight:500;line-height:1.3}
+p{margin:0;font-size:14px;line-height:1.5;color:#5C5C58}
+.m{font:500 11px/1.3 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#5C5C58}
+.key{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;background:#F7F6F2;border:0;border-radius:7px;font-weight:500;font-size:14px;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.key:active{transform:translateY(1px)}
+.key.on{background:#141414;color:#F7F6F2;box-shadow:inset 0 -3px 0 #FF0033}
+.key.on .m{color:#F7F6F2}
+.key.dim{opacity:.35}
+.plate{display:flex;flex-wrap:wrap;gap:2px;padding:2px;background:#111;border-radius:9px}
+.panel{background:#F7F6F2;border:1px solid #CFCEC9;border-radius:12px;box-shadow:0 2px 0 #CFCEC9;box-sizing:border-box}
+.oled{background:#0C0C0C;color:#F2F2EE;border-radius:10px;box-sizing:border-box}
+.oled .m{color:#A5A59F}
+.th{aspect-ratio:16/9;border-radius:6px;position:relative;overflow:hidden}
+.th svg{position:absolute;inset:0;width:100%;height:100%}
+.ts{font:500 12px 'JetBrains Mono',monospace;background:#141414;color:#F7F6F2;border:0;border-radius:4px;padding:0 8px;min-height:30px;cursor:pointer}
+.ln{display:flex;gap:12px;align-items:flex-start;text-align:left;background:transparent;border:0;border-radius:6px;padding:8px;cursor:pointer;width:100%;box-sizing:border-box}
+.ln.on{background:#141414;color:#F7F6F2}
+.ln.on p{color:#F7F6F2}
+.ib{width:52px;padding:0}
+</style>
+</helmet>
+<div style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 28px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<a href="Main.dc.html" aria-label="YouTube home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #141414">
+<span style="width: 46px; height: 32px; border-radius: 8px; background: #FF0033; box-shadow: 0 2px 0 #B00024; display: flex; align-items: center; justify-content: center"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="#fff"></path></svg></span>
+<span style="font-size: 21px; font-weight: 600; letter-spacing: -.02em">YouTube</span>
+<span class="m">AI–1</span>
+</a>
+<nav class="plate" aria-label="Main" style="margin-left: auto">
+<a class="key" href="Main.dc.html">Discover</a>
+<a class="key on" href="Watch.dc.html">Watch</a>
+<a class="key" href="Library.dc.html">Library</a>
+</nav>
+<button class="key" onClick="{{ toggleSound }}" aria-pressed="{{ soundPressed }}" style="border: 1px solid #CFCEC9"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="#141414" stroke-width="1.4" aria-hidden="true"><path d="M1 5h3l4-3v10L4 9H1z"></path><path d="M11 4.5q2 2.5 0 5M13 2.5q3.5 4.5 0 9"></path></svg>{{ soundLabel }}<span style="width: 8px; height: 8px; border-radius: 50%; background: {{ soundLed }}"></span></button>
+<button class="key" aria-label="Account" style="width: 48px; padding: 0; border-radius: 50%; border: 1px solid #CFCEC9"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#141414" stroke-width="1.4" aria-hidden="true"><circle cx="9" cy="6" r="3.2"></circle><path d="M2.5 16c1-3.4 3.4-5 6.5-5s5.5 1.6 6.5 5"></path></svg></button>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px">
+
+<main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div class="oled" style="aspect-ratio: 16 / 9; position: relative; overflow: hidden">
+<svg viewBox="0 0 320 180" role="img" aria-label="Video frame: a simplified rail map with a train moving between stations" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M20 120h80l30-40h170" fill="none" stroke="#3A3A38" stroke-width="6" stroke-linecap="round"></path><path d="M40 40h60l40 40 40 0 40 40h80" fill="none" stroke="#6EA8FF" stroke-width="2"></path><path d="M20 120h80l30-40h170" fill="none" stroke="#FF9A52" stroke-width="2"></path><circle cx="60" cy="120" r="5" fill="#0C0C0C" stroke="#F2F2EE" stroke-width="2"></circle><circle cx="130" cy="80" r="5" fill="#0C0C0C" stroke="#F2F2EE" stroke-width="2"></circle><circle cx="220" cy="80" r="5" fill="#0C0C0C" stroke="#F2F2EE" stroke-width="2"></circle><circle cx="280" cy="80" r="5" fill="#0C0C0C" stroke="#F2F2EE" stroke-width="2"></circle><circle cx="{{ trainX }}" cy="{{ trainY }}" r="7" fill="#FF0033"></circle></svg>
+<span class="m" style="position: absolute; left: 20px; top: 18px">{{ chapterLabel }}</span>
+<span class="m" style="position: absolute; right: 20px; top: 18px; display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{ led }}"></span>{{ modeLabel }}</span>
+<sc-if value="{{ paused }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ togglePlay }}" aria-label="Play" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; border-radius: 50%; background: #E1002D; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="22" height="26" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="#fff"></path></svg></button>
+</sc-if>
+<sc-if value="{{ cc }}" hint-placeholder-val="{{ true }}">
+<span style="position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); width: max-content; max-width: 80%; background: #0C0C0C; padding: 6px 12px; border-radius: 4px; font-size: 18px; text-align: center">{{ caption }}</span>
+</sc-if>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div class="plate" aria-label="Chapters" style="flex-wrap: nowrap">
+<sc-for list="{{ chapters }}" as="c" hint-placeholder-count="7">
+<button class="key {{ c.cls }}" onClick="{{ c.go }}" aria-label="{{ c.aria }}" aria-current="{{ c.current }}" style="flex: {{ c.f }}; min-width: 0; padding: 0 4px; overflow: hidden"><span class="m" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ c.short }}</span></button>
+</sc-for>
+</div>
+<div style="position: relative; height: 6px; background: #CFCEC9; border-radius: 3px" aria-hidden="true">
+<span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ progress }}%; background: #FF0033; border-radius: 3px"></span>
+<span style="position: absolute; left: {{ progress }}%; top: -4px; margin-left: -7px; width: 14px; height: 14px; border-radius: 50%; background: #F7F6F2; border: 2px solid #141414; box-sizing: border-box"></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px"><span class="m" style="color: #141414">{{ timeLabel }}</span><span class="m">{{ skipNote }}</span></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<div class="plate" aria-label="Transport">
+<button class="key ib" onClick="{{ clip }}" aria-label="Clip this moment to notes"><span style="width: 12px; height: 12px; border-radius: 50%; background: #FF0033"></span></button>
+<button class="key ib" onClick="{{ prev }}" aria-label="Previous chapter"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 0v12L0 6zM16 0v12L8 6z" fill="#141414"></path></svg></button>
+<button class="key ib" onClick="{{ togglePlay }}" aria-label="{{ playAria }}">
+<sc-if value="{{ paused }}" hint-placeholder-val="{{ false }}"><svg width="11" height="13" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="#141414"></path></svg></sc-if>
+<sc-if value="{{ playing }}" hint-placeholder-val="{{ true }}"><svg width="12" height="13" viewBox="0 0 12 13" aria-hidden="true"><path d="M1 0h3.5v13H1zM7.5 0H11v13H7.5z" fill="#141414"></path></svg></sc-if>
+</button>
+<button class="key ib" onClick="{{ next }}" aria-label="Next chapter"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 0v12l8-6zM8 0v12l8-6z" fill="#141414"></path></svg></button>
+</div>
+<div class="plate" aria-label="Watch mode">
+<sc-for list="{{ modes }}" as="md" hint-placeholder-count="3">
+<button class="key {{ md.cls }}" onClick="{{ md.pick }}" aria-pressed="{{ md.pressed }}" style="flex-direction: column; gap: 0"><span>{{ md.label }}</span><span class="m">{{ md.dur }}</span></button>
+</sc-for>
+</div>
+<div class="plate" style="margin-left: auto">
+<button class="key" onClick="{{ cycleSpeed }}" aria-label="Playback speed {{ speed }}" style="min-width: 64px">{{ speed }}</button>
+<button class="key {{ ccCls }}" onClick="{{ toggleCc }}" aria-pressed="{{ ccPressed }}">Captions</button>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-top: 8px">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span class="m">Slow Lane · Cities · 24 min · 1.2M views</span>
+<h1 style="margin: 0; font-size: 34px; font-weight: 400; letter-spacing: -.02em; line-height: 1.1">How Tokyo trains run on time</h1>
+</div>
+<sc-if value="{{ notSub }}" hint-placeholder-val="{{ true }}"><button class="key" onClick="{{ toggleSub }}" style="background: #E1002D; color: #fff; padding: 0 22px">Subscribe</button></sc-if>
+<sc-if value="{{ isSub }}" hint-placeholder-val="{{ false }}"><button class="key on" onClick="{{ toggleSub }}">Subscribed</button></sc-if>
+<button class="key {{ saveCls }}" onClick="{{ toggleSave }}" style="border: 1px solid #CFCEC9">{{ saveLabel }}</button>
+<button class="key" style="border: 1px solid #CFCEC9">Share</button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px">
+<section class="panel" style="padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2>Brief</h2><span class="m">From the transcript</span></div>
+<sc-for list="{{ brief }}" as="b" hint-placeholder-count="3">
+<div style="display: flex; gap: 12px; align-items: flex-start"><button class="ts" onClick="{{ b.go }}">{{ b.t }}</button><p style="color: #141414">{{ b.text }}</p></div>
+</sc-for>
+<span class="m" style="border-top: 1px solid #CFCEC9; padding-top: 12px">Sponsor 10:05 → 11:40 · Skipped in Condensed and Moments</span>
+</section>
+<section class="panel" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2>Comments, distilled</h2><span class="m">3,410 read</span></div>
+<sc-for list="{{ themes }}" as="th" hint-placeholder-count="3">
+<button onClick="{{ th.pick }}" aria-expanded="{{ th.open }}" style="display: flex; flex-direction: column; gap: 6px; background: transparent; border: 0; padding: 0; text-align: left; cursor: pointer">
+<span style="display: flex; justify-content: space-between; width: 100%; gap: 8px"><span style="font-size: 15px; font-weight: 500">{{ th.title }}</span><span class="m">{{ th.count }}</span></span>
+<span style="height: 6px; width: {{ th.w }}%; background: {{ th.color }}; border-radius: 3px"></span>
+<sc-if value="{{ th.open }}" hint-placeholder-val="{{ false }}"><span style="display: block; background: #ECEBE6; border-radius: 6px; padding: 10px; font-size: 14px; line-height: 1.5">“{{ th.quote }}”</span></sc-if>
+</button>
+</sc-for>
+</section>
+</div>
+</main>
+
+<aside style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section class="panel" style="padding: 16px; display: flex; flex-direction: column; gap: 16px">
+<div class="plate" aria-label="Side panel">
+<sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="3">
+<button class="key {{ tb.cls }}" onClick="{{ tb.pick }}" aria-pressed="{{ tb.pressed }}" style="flex: 1">{{ tb.label }}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{ isAsk }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{ msgs }}" as="msg" hint-placeholder-count="1">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="align-self: flex-end; max-width: 85%; background: #141414; color: #F7F6F2; padding: 10px 14px; border-radius: 10px 10px 2px 10px">{{ msg.q }}</p>
+<p style="color: #141414; font-size: 15px">{{ msg.a }}</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><sc-for list="{{ msg.ts }}" as="x" hint-placeholder-count="2"><button class="ts" onClick="{{ x.go }}">{{ x.t }}</button></sc-for><span class="m">Jump to it</span></div>
+</div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ suggestions }}" as="sg" hint-placeholder-count="3">
+<button class="key" onClick="{{ sg.ask }}" style="border: 1px solid #CFCEC9; font-weight: 400">{{ sg.q }}</button>
+</sc-for>
+</div>
+<div class="oled" style="padding: 8px 8px 8px 16px; display: flex; align-items: center; gap: 10px">
+<label for="q" class="m" style="color: #FF9A52">Ask</label>
+<input id="q" type="text" value="{{ draft }}" onChange="{{ onDraft }}" placeholder="Anything about this video" style="flex: 1; min-width: 0; min-height: 44px; background: transparent; border: 0; color: #F2F2EE; font-size: 15px">
+<button class="key" onClick="{{ send }}" aria-label="Send" style="background: #E1002D; width: 44px; padding: 0"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><path d="M7 13V1M2 6l5-5 5 5"></path></svg></button>
+</div>
+<span class="m">Answers come only from this video, with the timestamp</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTranscript }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{ transcript }}" as="ln" hint-placeholder-count="8">
+<button class="ln {{ ln.cls }}" onClick="{{ ln.go }}"><span class="m" style="flex: 0 0 44px; padding-top: 3px">{{ ln.t }}</span><span style="font-size: 14px; line-height: 1.5">{{ ln.text }}</span></button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isNotes }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ notes }}" as="n" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px; background: #ECEBE6; border-radius: 8px"><button class="ts" onClick="{{ n.go }}">{{ n.t }}</button><span style="flex: 1; font-size: 14px">{{ n.title }}</span><button class="key" onClick="{{ n.remove }}" aria-label="Delete note" style="width: 36px; min-height: 36px; padding: 0; background: transparent">×</button></div>
+</sc-for>
+<sc-if value="{{ noNotes }}" hint-placeholder-val="{{ false }}"><p>No clips yet. Press the red key under the player to clip a moment.</p></sc-if>
+<span class="m">Saved in the extension, not on YouTube</span>
+</div>
+</sc-if>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="m">Up next · Three ways onward</span><h2>Where to go from here</h2></div>
+<sc-for list="{{ upnext }}" as="u" hint-placeholder-count="3">
+<a href="Watch.dc.html" style="display: flex; gap: 14px; align-items: center; text-decoration: none">
+<div class="th" style="flex: 0 0 128px; background: {{ u.bg }}"><svg viewBox="0 0 160 90" aria-hidden="true"><circle cx="80" cy="45" r="20" fill="none" stroke="{{ u.fg }}" stroke-width="1.4"></circle><circle cx="80" cy="45" r="4" fill="#FF0033"></circle></svg></div>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span class="m" style="color: {{ u.kc }}">{{ u.kind }}</span><h3>{{ u.title }}</h3><p>{{ u.ch }}</p></div>
+</a>
+</sc-for>
+</section>
+</aside>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+const CH = [
+  { t: '00:00', title: 'Intro', f: 2, keep: false, moment: false, cap: 'Every morning, thirteen million people ride these lines.', x: 40, y: 40 },
+  { t: '01:30', title: 'The timetable', f: 5, keep: true, moment: false, cap: 'Timetables are planned to fifteen seconds, not to the minute.', x: 60, y: 120 },
+  { t: '06:20', title: 'On the platform', f: 4, keep: true, moment: true, cap: 'Door positions are painted on the floor, so queues form before the train arrives.', x: 130, y: 80 },
+  { t: '10:05', title: 'Sponsor', f: 2, keep: false, moment: false, cap: 'This part is a sponsor read.', x: 175, y: 80 },
+  { t: '11:40', title: 'When it goes wrong', f: 6, keep: true, moment: true, cap: 'A two-minute delay is absorbed over the next four stations.', x: 220, y: 80 },
+  { t: '17:30', title: 'What others copy', f: 5, keep: true, moment: false, cap: 'Most of it is cheap: paint, signs and staff training.', x: 280, y: 80 },
+  { t: '22:50', title: 'Outro', f: 1, keep: false, moment: false, cap: 'Thanks for watching.', x: 296, y: 80 }
+];
+const TOTAL = CH.reduce((a, c) => a + c.f, 0);
+const MODES = [
+  { id: 'full', label: 'Full', dur: '24:10' },
+  { id: 'condensed', label: 'Condensed', dur: '15:20' },
+  { id: 'moments', label: 'Moments', dur: '07:55' }
+];
+const SPEEDS = ['1.0×', '1.25×', '1.5×', '2.0×'];
+const ANSWERS = {
+  simple: { q: 'Explain it simply', a: 'Each train gets a tiny time budget at every stop. Painted queues, door positions and staff on the platform all exist to protect that budget.', ts: [2] },
+  argument: { q: 'What is the main argument?', a: 'Punctuality is designed, not cultural. The system is built so small delays get absorbed before they spread down the line.', ts: [4, 5] },
+  quiz: { q: 'Quiz me on this chapter', a: 'Question 1 of 3: about how long does a train stop at a busy platform? Type your answer, or jump to the chapter to check.', ts: [2] }
+};
+const TRANSCRIPT = [
+  { t: '00:12', c: 0, text: 'Every morning, thirteen million people ride these lines.' },
+  { t: '01:30', c: 1, text: 'So how is the timetable actually made?' },
+  { t: '03:05', c: 1, text: 'Planners schedule to fifteen seconds, not to the minute.' },
+  { t: '06:20', c: 2, text: 'Look down at the platform and you will see the trick.' },
+  { t: '07:02', c: 2, text: 'A stop at a busy station lasts about forty seconds.' },
+  { t: '10:05', c: 3, text: 'This video is sponsored by…' },
+  { t: '11:40', c: 4, text: 'Now, what happens when a train runs two minutes late?' },
+  { t: '13:15', c: 4, text: 'The delay is spread out over the next four stations.' },
+  { t: '17:30', c: 5, text: 'Other cities have copied some of this, cheaply.' },
+  { t: '22:50', c: 6, text: 'Thanks for watching, see you on the next line.' }
+];
+const BRIEF = [
+  { c: 1, text: 'Timetables are planned to fifteen seconds, so a small slip is visible right away.' },
+  { c: 2, text: 'Painted queues and door markers keep each stop to about forty seconds.' },
+  { c: 4, text: 'Delays are absorbed over several stations instead of passed down the line.' }
+];
+const THEMES = [
+  { title: 'People who commute there', count: '1,240', w: 64, color: '#1F2A44', quote: 'Can confirm the door markers. You learn your spot in a week.' },
+  { title: 'Comparing with their own city', count: '860', w: 44, color: '#B88A4A', quote: 'My line is late if it is raining. Or if it is Tuesday.' },
+  { title: 'Questioning the staffing costs', count: '310', w: 18, color: '#8C8C8C', quote: 'Nobody mentions how many people it takes to run this.' }
+];
+const UPNEXT = [
+  { kind: 'Goes deeper · 31 min', kc: '#C40024', title: 'Why some cities never built a subway', ch: 'Paper Trail', bg: '#1F2A44', fg: '#F2F2EE' },
+  { kind: 'The opposite take · 11 min', kc: '#5C5C58', title: 'Punctuality is overrated', ch: 'Commute Club', bg: '#B88A4A', fg: '#141414' },
+  { kind: 'Next in series · 19 min', kc: '#5C5C58', title: 'How Swiss trains connect on the hour', ch: 'Slow Lane', bg: '#0C0C0C', fg: '#F2F2EE' }
+];
+
+const SND = (() => {
+  let ctx = null, out = null, nb = null;
+  const init = () => {
+    if (!ctx) {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      ctx = new C();
+      out = ctx.createGain(); out.gain.value = 0.35; out.connect(ctx.destination);
+      nb = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.05), ctx.sampleRate);
+      const d = nb.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  };
+  const env = (g, t, peak, dur) => { g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); };
+  const tone = (f, dur, type, peak, at, f2) => {
+    const t = ctx.currentTime + 0.005 + (at || 0);
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    env(g, t, peak, dur); o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.02);
+  };
+  const click = (f, dur, peak, at) => {
+    const t = ctx.currentTime + 0.005 + (at || 0);
+    const src = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = nb; bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = 4;
+    env(g, t, peak, dur); src.connect(bp); bp.connect(g); g.connect(out); src.start(t); src.stop(t + dur + 0.02);
+  };
+  const KIT = {
+    tick: (v) => { click(2200 + v * 450, 0.012, 0.9); tone(3000 + v * 350, 0.006, 'square', 0.05); },
+    thunk: () => { tone(160, 0.08, 'sine', 0.8, 0, 70); click(600, 0.025, 0.5); },
+    radio: () => { click(1600, 0.01, 0.8); tone(1100, 0.012, 'triangle', 0.3); click(3200, 0.008, 0.6, 0.03); tone(2100, 0.01, 'triangle', 0.18, 0.03); },
+    on: () => { tone(880, 0.035, 'sine', 0.3); tone(1320, 0.05, 'sine', 0.3, 0.05); },
+    off: () => { tone(1320, 0.035, 'sine', 0.3); tone(880, 0.05, 'sine', 0.3, 0.05); },
+    press: () => { click(1300, 0.025, 1); tone(520, 0.03, 'triangle', 0.35); },
+    clip: () => { click(2600, 0.01, 0.8); tone(1760, 0.09, 'sine', 0.25, 0.02); }
+  };
+  return {
+    play: (k, v) => { try { if (!init()) return; (KIT[k] || KIT.tick)(v || 0); } catch (e) {} },
+    get: () => { try { return localStorage.getItem('yt-ai1-sound') !== 'off'; } catch (e) { return true; } },
+    set: (on) => { try { localStorage.setItem('yt-ai1-sound', on ? 'on' : 'off'); } catch (e) {} }
+  };
+})();
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sound: SND.get(), ch: 2, playing: true, mode: 1, speed: 0, cc: true, tab: 'ask', draft: '', sub: false, saved: false, openTheme: -1,
+      msgs: [{ q: 'Why don\'t they just add more trains?', a: 'The track is already full at rush hour. The video argues that shorter stops, not more trains, are what raised capacity to about thirty trains an hour.', ts: [2, 4] }],
+      notes: [{ c: 4, title: 'When it goes wrong' }] };
+  }
+  go(c) { this.setState({ ch: c }); }
+  componentDidMount() { this.snap = { ...this.state }; }
+  componentDidUpdate() {
+    const s = this.state;
+    const p = this.snap;
+    this.snap = { ...s };
+    if (!p) return;
+    if (!s.sound || p.sound !== s.sound) return;
+    if (s.notes.length !== p.notes.length) { SND.play(s.notes.length > p.notes.length ? 'clip' : 'thunk'); return; }
+    if (s.msgs.length > p.msgs.length) { SND.play('press'); return; }
+    if (p.mode !== s.mode || p.tab !== s.tab) { SND.play('radio'); return; }
+    if (p.ch !== s.ch) { SND.play('tick', s.ch); return; }
+    if (p.speed !== s.speed) { SND.play(s.speed < p.speed ? 'thunk' : 'tick', s.speed); return; }
+    if (p.playing !== s.playing) { SND.play('press'); return; }
+    const flip = ['cc', 'sub', 'saved'].find((k) => p[k] !== s[k]);
+    if (flip) { SND.play(s[flip] ? 'on' : 'off'); return; }
+    if (p.openTheme !== s.openTheme) { SND.play(s.openTheme >= 0 ? 'on' : 'off'); }
+  }
+  renderVals() {
+    const s = this.state;
+    const mode = MODES[s.mode].id;
+    const inMode = (c) => mode === 'full' || (mode === 'condensed' ? c.keep : c.moment);
+    const before = CH.slice(0, s.ch).reduce((a, c) => a + c.f, 0);
+    const cur = CH[s.ch];
+    const step = (dir) => {
+      let i = s.ch;
+      for (let n = 0; n < CH.length; n++) { i = (i + dir + CH.length) % CH.length; if (inMode(CH[i])) break; }
+      return () => this.setState({ ch: i });
+    };
+    const tsObj = (c) => ({ t: CH[c].t, go: () => this.go(c) });
+    const ask = (a) => this.setState({ msgs: s.msgs.concat(a), tab: 'ask' });
+    return {
+      soundLabel: s.sound ? 'Sound on' : 'Sound off',
+      soundPressed: s.sound ? 'true' : 'false',
+      soundLed: s.sound ? '#FF0033' : '#CFCEC9',
+      toggleSound: () => { const on = !s.sound; SND.set(on); this.setState({ sound: on }); if (on) SND.play('on'); },
+      trainX: cur.x, trainY: cur.y,
+      chapterLabel: 'Ch ' + String(s.ch + 1).padStart(2, '0') + ' · ' + cur.title,
+      modeLabel: s.playing ? MODES[s.mode].label + ' · playing' : 'Paused',
+      led: s.playing ? '#FF0033' : '#5C5C58',
+      paused: !s.playing, playing: s.playing,
+      playAria: s.playing ? 'Pause' : 'Play',
+      togglePlay: () => this.setState({ playing: !s.playing }),
+      cc: s.cc, caption: cur.cap,
+      ccCls: s.cc ? 'on' : '', ccPressed: s.cc ? 'true' : 'false',
+      toggleCc: () => this.setState({ cc: !s.cc }),
+      chapters: CH.map((c, i) => ({ f: c.f, short: i === s.ch ? String(i + 1).padStart(2, '0') + ' ' + c.title : String(i + 1).padStart(2, '0'),
+        cls: i === s.ch ? 'on' : (inMode(c) ? '' : 'dim'), current: i === s.ch ? 'true' : 'false',
+        aria: 'Chapter ' + (i + 1) + ', ' + c.title + (inMode(c) ? '' : ', skipped in this mode'), go: () => this.go(i) })),
+      progress: Math.round((before / TOTAL) * 1000) / 10,
+      timeLabel: cur.t + ' / 24:10 · ' + SPEEDS[s.speed],
+      skipNote: mode === 'full' ? 'Nothing skipped' : (mode === 'condensed' ? 'Intro, sponsor and outro skipped' : 'Only the two key moments'),
+      modes: MODES.map((m, i) => ({ ...m, cls: i === s.mode ? 'on' : '', pressed: i === s.mode ? 'true' : 'false', pick: () => this.setState({ mode: i }) })),
+      prev: step(-1), next: step(1),
+      speed: SPEEDS[s.speed], cycleSpeed: () => this.setState({ speed: (s.speed + 1) % SPEEDS.length }),
+      clip: () => this.setState({ notes: s.notes.concat({ c: s.ch, title: cur.title }), tab: 'notes' }),
+      isSub: s.sub, notSub: !s.sub,
+      toggleSub: () => this.setState({ sub: !s.sub }),
+      saveLabel: s.saved ? 'Saved' : 'Save', saveCls: s.saved ? 'on' : '',
+      toggleSave: () => this.setState({ saved: !s.saved }),
+      brief: BRIEF.map((b) => ({ ...b, t: CH[b.c].t, go: () => this.go(b.c) })),
+      themes: THEMES.map((t, i) => ({ ...t, open: s.openTheme === i, pick: () => this.setState({ openTheme: s.openTheme === i ? -1 : i }) })),
+      tabs: [['ask', 'Ask'], ['transcript', 'Transcript'], ['notes', 'Notes · ' + s.notes.length]].map(([id, label]) => ({ label, cls: s.tab === id ? 'on' : '', pressed: s.tab === id ? 'true' : 'false', pick: () => this.setState({ tab: id }) })),
+      isAsk: s.tab === 'ask', isTranscript: s.tab === 'transcript', isNotes: s.tab === 'notes',
+      msgs: s.msgs.map((m) => ({ q: m.q, a: m.a, ts: m.ts.map(tsObj) })),
+      suggestions: Object.keys(ANSWERS).map((k) => ({ q: ANSWERS[k].q, ask: () => ask(ANSWERS[k]) })),
+      draft: s.draft,
+      onDraft: (e) => this.setState({ draft: e.target.value }),
+      send: () => { if (!s.draft.trim()) return; ask({ q: s.draft, a: 'In “' + cur.title + '”: ' + cur.cap, ts: [s.ch] }); this.setState({ draft: '' }); },
+      transcript: TRANSCRIPT.map((l) => ({ ...l, cls: l.c === s.ch ? 'on' : '', go: () => this.go(l.c) })),
+      notes: s.notes.map((n, i) => ({ t: CH[n.c].t, title: n.title, go: () => this.go(n.c), remove: () => this.setState({ notes: s.notes.filter((_, j) => j !== i) }) })),
+      noNotes: s.notes.length === 0,
+      upnext: UPNEXT
+    };
+  }
+}
+</script>
+</body>
+</html>

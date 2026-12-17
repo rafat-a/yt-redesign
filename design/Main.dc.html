@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Discover</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#E6E6E2;font-family:'Inter Tight',system-ui,sans-serif;color:#141414}
+a{color:#141414}a:hover{color:#C40024}
+button,input{font:inherit;color:inherit}
+h2{margin:0;font-size:28px;font-weight:400;letter-spacing:-.01em}
+h3{margin:0;font-size:17px;font-weight:500;line-height:1.25}
+p{margin:0;font-size:14px;line-height:1.45;color:#5C5C58}
+.m{font:500 11px/1.3 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#5C5C58}
+.key{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;background:#F7F6F2;border:0;border-radius:7px;font-weight:500;font-size:14px;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.key:active{transform:translateY(1px)}
+.key.on{background:#141414;color:#F7F6F2;box-shadow:inset 0 -3px 0 #FF0033}
+.key.on .m{color:#F7F6F2}
+.plate{display:flex;flex-wrap:wrap;gap:2px;padding:2px;background:#111;border-radius:9px}
+.panel{background:#F7F6F2;border:1px solid #CFCEC9;border-radius:12px;box-shadow:0 2px 0 #CFCEC9;box-sizing:border-box}
+.oled{background:#0C0C0C;color:#F2F2EE;border-radius:10px;box-sizing:border-box}
+.oled .m{color:#A5A59F}
+.th{aspect-ratio:16/9;border-radius:8px;position:relative;overflow:hidden}
+.th svg{position:absolute;inset:0;width:100%;height:100%}
+.tm{position:absolute;right:8px;bottom:8px;background:#0C0C0C;color:#F2F2EE;font:500 11px 'JetBrains Mono',monospace;padding:3px 6px;border-radius:4px}
+.knob{width:72px;height:72px;border-radius:50%;background:#F7F6F2;border:1px solid #CFCEC9;box-shadow:inset 0 0 0 7px #ECEBE6,0 3px 8px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.cap{width:34px;height:34px;border-radius:50%;box-shadow:0 3px 5px rgba(0,0,0,.4);display:flex;justify-content:center;transition:transform .2s}
+.cap i{width:2px;height:9px;margin-top:3px;background:#fff;border-radius:1px}
+.ib{width:44px;padding:0;border:1px solid #CFCEC9}
+@media (prefers-reduced-motion: reduce){.cap{transition:none}}
+</style>
+</helmet>
+<div style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 28px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<a href="Main.dc.html" aria-label="YouTube home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #141414">
+<span style="width: 46px; height: 32px; border-radius: 8px; background: #FF0033; box-shadow: 0 2px 0 #B00024; display: flex; align-items: center; justify-content: center"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="#fff"></path></svg></span>
+<span style="font-size: 21px; font-weight: 600; letter-spacing: -.02em">YouTube</span>
+<span class="m">AI–1</span>
+</a>
+<nav class="plate" aria-label="Main" style="margin-left: auto">
+<a class="key on" href="Main.dc.html">Discover</a>
+<a class="key" href="Watch.dc.html">Watch</a>
+<a class="key" href="Library.dc.html">Library</a>
+</nav>
+<button class="key" onClick="{{ toggleSound }}" aria-pressed="{{ soundPressed }}" style="border: 1px solid #CFCEC9"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="#141414" stroke-width="1.4" aria-hidden="true"><path d="M1 5h3l4-3v10L4 9H1z"></path><path d="M11 4.5q2 2.5 0 5M13 2.5q3.5 4.5 0 9"></path></svg>{{ soundLabel }}<span style="width: 8px; height: 8px; border-radius: 50%; background: {{ soundLed }}"></span></button>
+<button class="key ib" aria-label="Account" style="border-radius: 50%"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#141414" stroke-width="1.4" aria-hidden="true"><circle cx="9" cy="6" r="3.2"></circle><path d="M2.5 16c1-3.4 3.4-5 6.5-5s5.5 1.6 6.5 5"></path></svg></button>
+</header>
+
+
+<section class="panel" style="padding: 20px; display: flex; flex-wrap: wrap; gap: 20px">
+<div class="oled" style="flex: 999 1 480px; min-width: 0; padding: 26px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px">
+<span class="m" style="display: flex; align-items: center; gap: 8px">Ask · Session builder</span>
+<span class="m" style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FF0033"></span>Asks first, then searches</span>
+</div>
+<h1 style="margin: 0; font-size: 15px; font-weight: 400; color: #A5A59F"><label for="ask">What do you want to watch?</label></h1>
+<input id="ask" type="text" value="{{ ask }}" onChange="{{ onAsk }}" style="width: 100%; min-width: 0; box-sizing: border-box; background: transparent; border: 0; border-bottom: 1px solid #3A3A38; color: #F2F2EE; font-size: 30px; font-weight: 300; letter-spacing: -.01em; padding: 6px 0 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span class="m">Try</span>
+<sc-for list="{{ prompts }}" as="p" hint-placeholder-count="3">
+<button onClick="{{ p.use }}" style="background: transparent; border: 1px solid #3A3A38; border-radius: 4px; padding: 6px 10px; color: #F2F2EE; font-size: 13px; cursor: pointer; min-height: 32px">{{ p.text }}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: auto">
+<button class="key" onClick="{{ build }}" style="background: #E1002D; color: #fff; padding: 0 22px">Build session</button>
+<button class="key" style="background: #1E1E1D; color: #F2F2EE"><svg width="14" height="18" viewBox="0 0 14 18" fill="none" stroke="#F2F2EE" stroke-width="1.4" aria-hidden="true"><rect x="4" y="1" width="6" height="10" rx="3"></rect><path d="M1 8.5a6 6 0 0012 0M7 14.5V17"></path></svg>Speak it</button>
+<span class="m" style="flex: 1 1 200px; text-align: right">{{ askHint }}</span>
+</div>
+</div>
+
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 18px; padding: 6px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><span class="m">Tuner</span><span class="m">Click a knob to turn it</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ knobs }}" as="k" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<button class="knob" onClick="{{ k.turn }}" aria-label="{{ k.aria }}"><span class="cap" style="background: {{ k.cap }}; transform: rotate({{ k.rot }}deg)"><i></i></span></button>
+<span class="m">{{ k.label }}</span>
+<span style="font-size: 13px; font-weight: 500; min-height: 34px">{{ k.value }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: auto">
+<span class="m" style="display: flex; align-items: center; gap: 8px">Channel · from your subscriptions' categories</span>
+<div class="plate">
+<sc-for list="{{ modes }}" as="md" hint-placeholder-count="7">
+<button class="key {{ md.cls }}" onClick="{{ md.pick }}" aria-pressed="{{ md.pressed }}" style="flex: 1 1 auto; flex-direction: column; gap: 2px; min-height: 60px; padding: 0 6px"><span style="font-size: 20px; font-weight: 300">{{ md.n }}</span><span class="m">{{ md.label }}</span></button>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px; margin-right: auto"><span class="m" style="display: flex; align-items: center; gap: 8px">Session · {{ sessionCount }} videos · {{ sessionMins }} min</span><h2>{{ sessionTitle }}</h2></div>
+<a class="key" href="Watch.dc.html" style="background: #E1002D; color: #fff"><svg width="10" height="12" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="#fff"></path></svg>Play session</a>
+<button class="key" onClick="{{ reshuffle }}" style="border: 1px solid #CFCEC9">Reset</button>
+</div>
+<div style="display: flex; gap: 2px" aria-hidden="true">
+<sc-for list="{{ session }}" as="s" hint-placeholder-count="4">
+<div style="flex: {{ s.mins }}; display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="height: 10px; background: {{ s.bg }}; border-radius: 3px"></span><span class="m">{{ s.start }}</span></div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px">
+<sc-for list="{{ session }}" as="s" hint-placeholder-count="4">
+<article style="display: flex; flex-direction: column; gap: 10px">
+<div class="th" style="background: {{ s.bg }}"><svg viewBox="0 0 160 90" aria-hidden="true"><text x="18" y="74" font-family="JetBrains Mono, monospace" font-size="44" font-weight="400" fill="{{ s.fg }}">{{ s.n }}</text><circle cx="132" cy="22" r="6" fill="{{ s.dot }}"></circle></svg><span class="tm">{{ s.mins }}:00</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span class="m">{{ s.note }}</span><button class="key ib" onClick="{{ s.remove }}" aria-label="Remove from session" style="min-height: 36px; width: 36px">×</button></div>
+<h3>{{ s.title }}</h3>
+<p>{{ s.ch }}</p>
+</article>
+</sc-for>
+</div>
+</section>
+
+<div class="oled" style="padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<span class="m" style="color: #FF9A52">Feed</span>
+<span style="font: 400 14px/1.4 'JetBrains Mono', monospace; flex: 1 1 400px">{{ readout }}</span>
+<sc-if value="{{ hasHidden }}" hint-placeholder-val="{{ false }}"><button class="key" onClick="{{ undo }}" style="background: #1E1E1D; color: #F2F2EE; min-height: 36px">{{ hiddenLabel }} · Undo</button></sc-if>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 16px; margin-top: -8px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px; margin-right: auto"><span class="m" style="display: flex; align-items: center; gap: 8px">{{ feedKicker }}</span><h2>Every pick says why</h2></div>
+<button class="key" onClick="{{ toggleAllWhy }}" style="border: 1px solid #CFCEC9">{{ allWhyLabel }}</button>
+</div>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+<div class="panel" style="padding: 40px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center"><span class="m">No signal</span><h3>Nothing matches these settings.</h3><button class="key" onClick="{{ resetKnobs }}" style="background: #141414; color: #F7F6F2">Reset the tuner</button></div>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 24px 20px">
+<sc-for list="{{ feed }}" as="item" hint-placeholder-count="8">
+<article style="display: flex; flex-direction: column; gap: 10px">
+<a href="Watch.dc.html" class="th" style="display: block; background: {{ item.bg }}" aria-label="Play {{ item.title }}">
+<sc-if value="{{ item.isCircle }}"><svg viewBox="0 0 160 90" aria-hidden="true"><circle cx="80" cy="45" r="24" fill="none" stroke="{{ item.fg }}" stroke-width="1.4"></circle><circle cx="80" cy="45" r="5" fill="{{ item.dot }}"></circle></svg></sc-if>
+<sc-if value="{{ item.isBars }}"><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M40 66V44M56 66V30M72 66V52M88 66V24M104 66V40M120 66V34" stroke="{{ item.fg }}" stroke-width="5"></path><circle cx="88" cy="18" r="3.5" fill="{{ item.dot }}"></circle></svg></sc-if>
+<sc-if value="{{ item.isTri }}"><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M50 68L80 20l30 48z" fill="none" stroke="{{ item.fg }}" stroke-width="1.4"></path><circle cx="80" cy="54" r="5" fill="{{ item.dot }}"></circle></svg></sc-if>
+<sc-if value="{{ item.isGrid }}"><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M30 30h100M30 45h100M30 60h100M60 18v54M100 18v54" stroke="{{ item.fg }}" stroke-width="1.2"></path><circle cx="100" cy="45" r="5" fill="{{ item.dot }}"></circle></svg></sc-if>
+<span class="tm">{{ item.dur }}</span>
+</a>
+<div style="display: flex; align-items: center; gap: 6px">
+<span class="m" style="margin-right: auto">{{ item.label }} · {{ item.age }}</span>
+<button class="key {{ item.whyCls }}" onClick="{{ item.toggleWhy }}" aria-pressed="{{ item.open }}" style="min-height: 36px; padding: 0 10px; border: 1px solid #CFCEC9; font-size: 12px">Why?</button>
+<button class="key ib" onClick="{{ item.hide }}" aria-label="Not interested" style="min-height: 36px; width: 36px">×</button>
+</div>
+<h3>{{ item.title }}</h3>
+<p style="display: flex; align-items: center; gap: 6px">{{ item.ch }}<sc-if value="{{ item.sub }}"><span style="width: 6px; height: 6px; border-radius: 50%; background: #E1002D" aria-label="Subscribed"></span></sc-if></p>
+<sc-if value="{{ item.open }}" hint-placeholder-val="{{ false }}"><p style="background: #0C0C0C; color: #F2F2EE; border-radius: 6px; padding: 10px 12px; font-size: 13px">{{ item.why }}</p></sc-if>
+</article>
+</sc-for>
+</div>
+</section>
+
+<footer class="panel" style="padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<span style="width: 10px; height: 10px; background: #141414"></span>
+<span style="font-size: 16px; margin-right: auto">End of page. Nothing loads below this line until you ask for it.</span>
+<button class="key" style="background: #141414; color: #F7F6F2">Load 12 more</button>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+const LEN = ['Any length', 'Under 10 min', '10 to 30 min', 'Over 30 min'];
+const FRESH = ['Any time', 'This month', 'This week', 'Today'];
+const MAXD = [9999, 30, 7, 1];
+const SRC = ['Balanced', 'Subscriptions', 'New channels'];
+const SORT = ['For you', 'Newest', 'Shortest'];
+const MODES = ['All', 'Learn', 'Cook', 'Travel', 'News', 'Sport', 'Laugh'];
+const PROMPTS = [
+  { text: 'Something to learn while I cook, 40 min', title: 'Built for the next forty minutes' },
+  { text: 'Catch me up on the week, 15 min', title: 'Your week, in fifteen minutes' },
+  { text: 'Wind down before bed, nothing loud', title: 'Slow and quiet, for tonight' }
+];
+const SESSION = [
+  { id: 1, title: 'Why Roman concrete outlasts ours', ch: 'Small Engineering', mins: 14, note: 'Starts at 01:40, intro cut', bg: '#1F2A44', fg: '#F2F2EE' },
+  { id: 2, title: 'The history of salt, in one sitting', ch: 'Paper Trail', mins: 12, note: 'Works without watching', bg: '#B88A4A', fg: '#141414' },
+  { id: 3, title: 'How Tokyo trains run on time', ch: 'Slow Lane', mins: 9, note: 'Resumes where you stopped', bg: '#D6D5D0', fg: '#141414' },
+  { id: 4, title: 'One star, explained: Betelgeuse', ch: 'Night Sky Notes', mins: 6, note: 'A short one to land on', bg: '#0C0C0C', fg: '#F2F2EE' }
+];
+const FEED = [
+  { id: 1, cat: 'Learn', title: 'Why bridges sway, and why it is fine', ch: 'Small Engineering', dur: '14:20', mins: 14, len: 2, days: 2, sub: true, why: 'New upload from a channel you subscribe to.', bg: '#1F2A44', fg: '#F2F2EE', shape: 'bars' },
+  { id: 2, cat: 'Cook', title: 'The 20-minute weeknight ramen', ch: 'Kitchen Notes', dur: '18:05', mins: 18, len: 2, days: 1, sub: true, why: 'You liked two noodle videos from this channel.', bg: '#B88A4A', fg: '#141414', shape: 'circle' },
+  { id: 3, cat: 'Travel', title: 'Walking the length of Japan, part 3', ch: 'The Long Walk', dur: '41:10', mins: 41, len: 3, days: 4, sub: true, why: 'Next in a series you finished parts 1 and 2 of.', bg: '#8C8C8C', fg: '#141414', shape: 'grid' },
+  { id: 4, cat: 'News', title: 'This week in five minutes', ch: 'Daily Brief', dur: '5:02', mins: 5, len: 1, days: 0, sub: true, why: 'Posted today by a subscription you open every Friday.', bg: '#0C0C0C', fg: '#F2F2EE', shape: 'bars' },
+  { id: 5, cat: 'Sport', title: 'How a zone defence actually works', ch: 'Court Vision', dur: '12:48', mins: 13, len: 2, days: 3, sub: false, why: 'Popular in Sport this week, with explainers you tend to finish.', bg: '#D6D5D0', fg: '#141414', shape: 'tri' },
+  { id: 6, cat: 'Laugh', title: 'The worst job interview, again', ch: 'Two Chairs', dur: '7:30', mins: 8, len: 1, days: 6, sub: true, why: 'New sketch from a subscription.', bg: '#FF0033', fg: '#FFFFFF', shape: 'circle' },
+  { id: 7, cat: 'Learn', title: 'How a pencil is made', ch: 'Factory Floor', dur: '9:12', mins: 9, len: 1, days: 12, sub: false, why: 'Same topic as a video you liked last week. New channel.', bg: '#D6D5D0', fg: '#141414', shape: 'tri' },
+  { id: 8, cat: 'Cook', title: 'Bread with no kneading', ch: 'Flour Hour', dur: '11:52', mins: 12, len: 2, days: 20, sub: true, why: 'Saved by you to Watch later, still unwatched.', bg: '#B88A4A', fg: '#141414', shape: 'grid' },
+  { id: 9, cat: 'Travel', title: 'Lisbon on a rainy day', ch: 'Slow Lane', dur: '22:40', mins: 23, len: 2, days: 1, sub: false, why: 'Matches your Japan trip playlist: slow, walking, no narration.', bg: '#8C8C8C', fg: '#141414', shape: 'circle' },
+  { id: 10, cat: 'News', title: 'The housing shortage, explained', ch: 'Paper Trail', dur: '31:07', mins: 31, len: 3, days: 5, sub: true, why: 'Long-form explainer from a subscription you rarely skip.', bg: '#1F2A44', fg: '#F2F2EE', shape: 'grid' },
+  { id: 11, cat: 'Sport', title: 'A marathon in under 3 hours, honestly', ch: 'Long Run Club', dur: '26:15', mins: 26, len: 2, days: 9, sub: false, why: 'Popular with viewers of two channels you subscribe to.', bg: '#0C0C0C', fg: '#F2F2EE', shape: 'bars' },
+  { id: 12, cat: 'Laugh', title: 'Sketch: the group chat', ch: 'Two Chairs', dur: '4:44', mins: 5, len: 1, days: 2, sub: true, why: 'New sketch from a subscription.', bg: '#FF0033', fg: '#FFFFFF', shape: 'tri' }
+];
+const KNOBS = [
+  { key: 'len', label: 'Length', opts: LEN, cap: '#1F2A44' },
+  { key: 'fresh', label: 'Fresh', opts: FRESH, cap: '#B88A4A' },
+  { key: 'src', label: 'Source', opts: SRC, cap: '#8C8C8C' },
+  { key: 'sort', label: 'Sort', opts: SORT, cap: '#FF0033' }
+];
+const AGE = (d) => d === 0 ? 'Today' : d === 1 ? 'Yesterday' : d + ' days ago';
+const MMSS = (m) => String(m).padStart(2, '0') + ':00';
+
+const SND = (() => {
+  let ctx = null, out = null, nb = null;
+  const init = () => {
+    if (!ctx) {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      ctx = new C();
+      out = ctx.createGain(); out.gain.value = 0.35; out.connect(ctx.destination);
+      nb = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.05), ctx.sampleRate);
+      const d = nb.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  };
+  const env = (g, t, peak, dur) => { g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); };
+  const tone = (f, dur, type, peak, at, f2) => {
+    const t = ctx.currentTime + 0.005 + (at || 0);
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    env(g, t, peak, dur); o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.02);
+  };
+  const click = (f, dur, peak, at) => {
+    const t = ctx.currentTime + 0.005 + (at || 0);
+    const src = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = nb; bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = 4;
+    env(g, t, peak, dur); src.connect(bp); bp.connect(g); g.connect(out); src.start(t); src.stop(t + dur + 0.02);
+  };
+  const KIT = {
+    tick: (v) => { click(2200 + v * 450, 0.012, 0.9); tone(3000 + v * 350, 0.006, 'square', 0.05); },
+    thunk: () => { tone(160, 0.08, 'sine', 0.8, 0, 70); click(600, 0.025, 0.5); },
+    radio: () => { click(1600, 0.01, 0.8); tone(1100, 0.012, 'triangle', 0.3); click(3200, 0.008, 0.6, 0.03); tone(2100, 0.01, 'triangle', 0.18, 0.03); },
+    on: () => { tone(880, 0.035, 'sine', 0.3); tone(1320, 0.05, 'sine', 0.3, 0.05); },
+    off: () => { tone(1320, 0.035, 'sine', 0.3); tone(880, 0.05, 'sine', 0.3, 0.05); },
+    press: () => { click(1300, 0.025, 1); tone(520, 0.03, 'triangle', 0.35); },
+    clip: () => { click(2600, 0.01, 0.8); tone(1760, 0.09, 'sine', 0.25, 0.02); }
+  };
+  return {
+    play: (k, v) => { try { if (!init()) return; (KIT[k] || KIT.tick)(v || 0); } catch (e) {} },
+    get: () => { try { return localStorage.getItem('yt-ai1-sound') !== 'off'; } catch (e) { return true; } },
+    set: (on) => { try { localStorage.setItem('yt-ai1-sound', on ? 'on' : 'off'); } catch (e) {} }
+  };
+})();
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sound: SND.get(), ask: PROMPTS[0].text, title: PROMPTS[0].title, built: true, len: 0, fresh: 0, src: 0, sort: 0, mode: 0, removed: [], hidden: [], open: [], allWhy: false };
+  }
+  componentDidMount() { this.snap = { ...this.state }; }
+  componentDidUpdate() {
+    const s = this.state;
+    const p = this.snap;
+    this.snap = { ...s };
+    if (!p) return;
+    if (!s.sound || p.sound !== s.sound) return;
+    const knob = ['len', 'fresh', 'src', 'sort'].find((k) => p[k] !== s[k]);
+    if (knob) { SND.play(s[knob] < p[knob] ? 'thunk' : 'tick', s[knob]); return; }
+    if (s.built && !p.built) { SND.play('press'); return; }
+    if (p.mode !== s.mode || p.title !== s.title) { SND.play('radio'); return; }
+    if (s.removed.length !== p.removed.length || s.hidden.length !== p.hidden.length) {
+      SND.play(s.removed.length > p.removed.length || s.hidden.length > p.hidden.length ? 'thunk' : 'press'); return;
+    }
+    if (s.open !== p.open || s.allWhy !== p.allWhy) { SND.play(s.open.length > p.open.length || (s.allWhy && !p.allWhy) ? 'on' : 'off'); }
+  }
+  renderVals() {
+    const s = this.state;
+    const knobs = KNOBS.map((k) => {
+      const i = s[k.key];
+      const rot = -135 + i * (270 / (k.opts.length - 1));
+      return { ...k, value: k.opts[i], rot, aria: k.label + ': ' + k.opts[i] + '. Click to turn.', turn: () => this.setState({ [k.key]: (i + 1) % k.opts.length }) };
+    });
+    const modes = MODES.map((label, i) => ({ label, n: i + 1, cls: s.mode === i ? 'on' : '', pressed: s.mode === i ? 'true' : 'false', pick: () => this.setState({ mode: i }) }));
+    let list = FEED.filter((f) =>
+      (s.mode === 0 || f.cat === MODES[s.mode]) &&
+      (s.len === 0 || f.len === s.len) &&
+      f.days <= MAXD[s.fresh] &&
+      (s.src === 0 || (s.src === 1 ? f.sub : !f.sub)) &&
+      s.hidden.indexOf(f.id) < 0);
+    if (s.sort === 1) list = list.slice().sort((a, b) => a.days - b.days);
+    if (s.sort === 2) list = list.slice().sort((a, b) => a.mins - b.mins);
+    const feed = list.map((f) => {
+      const open = s.allWhy || s.open.indexOf(f.id) >= 0;
+      return { ...f, label: f.cat, age: AGE(f.days), open, whyCls: open ? 'on' : '', dot: f.bg === '#FF0033' ? '#0C0C0C' : '#FF0033',
+        isCircle: f.shape === 'circle', isBars: f.shape === 'bars', isTri: f.shape === 'tri', isGrid: f.shape === 'grid',
+        toggleWhy: () => this.setState({ open: open ? s.open.filter((x) => x !== f.id) : s.open.concat(f.id), allWhy: false }),
+        hide: () => this.setState({ hidden: s.hidden.concat(f.id) }) };
+    });
+    let t = 0;
+    const session = SESSION.filter((x) => s.removed.indexOf(x.id) < 0).map((x, i) => {
+      const start = MMSS(t); t += x.mins;
+      return { ...x, n: String(i + 1).padStart(2, '0'), start, dot: x.bg === '#0C0C0C' || x.bg === '#1F2A44' ? '#FF0033' : '#141414', remove: () => this.setState({ removed: s.removed.concat(x.id) }) };
+    });
+    const parts = [MODES[s.mode], LEN[s.len], FRESH[s.fresh], SRC[s.src], SORT[s.sort]];
+    return {
+      soundLabel: s.sound ? 'Sound on' : 'Sound off',
+      soundPressed: s.sound ? 'true' : 'false',
+      soundLed: s.sound ? '#FF0033' : '#CFCEC9',
+      toggleSound: () => { const on = !s.sound; SND.set(on); this.setState({ sound: on }); if (on) SND.play('on'); },
+      ask: s.ask,
+      onAsk: (e) => this.setState({ ask: e.target.value, built: false }),
+      askHint: s.built ? 'Read as: length, mood, hands-free' : 'Press Build session to plan it',
+      prompts: PROMPTS.map((p) => ({ text: p.text, use: () => this.setState({ ask: p.text, title: p.title, built: true, removed: [] }) })),
+      build: () => this.setState({ built: true, removed: [], title: 'Built from your words' }),
+      knobs, modes,
+      session,
+      sessionCount: session.length,
+      sessionMins: t,
+      sessionTitle: session.length ? s.title : 'Session cleared. Ask for a new one.',
+      reshuffle: () => this.setState({ removed: [] }),
+      feed,
+      empty: feed.length === 0,
+      readout: 'Showing ' + feed.length + ' of ' + FEED.length + ' · ' + parts.join(' · '),
+      feedKicker: MODES[s.mode] === 'All' ? 'Feed · Subscriptions plus search' : 'Feed · ' + MODES[s.mode],
+      hasHidden: s.hidden.length > 0,
+      hiddenLabel: s.hidden.length + ' hidden',
+      undo: () => this.setState({ hidden: s.hidden.slice(0, -1) }),
+      allWhyLabel: s.allWhy ? 'Hide reasons' : 'Show all reasons',
+      toggleAllWhy: () => this.setState({ allWhy: !s.allWhy, open: [] }),
+      resetKnobs: () => this.setState({ len: 0, fresh: 0, src: 0, sort: 0, mode: 0 })
+    };
+  }
+}
+</script>
+</body>
+</html>

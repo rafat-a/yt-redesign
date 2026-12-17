@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Library</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#E6E6E2;font-family:'Inter Tight',system-ui,sans-serif;color:#141414}
+a{color:#141414}a:hover{color:#C40024}
+button,input{font:inherit;color:inherit}
+h2{margin:0;font-size:28px;font-weight:400;letter-spacing:-.01em}
+h3{margin:0;font-size:17px;font-weight:500;line-height:1.25}
+p{margin:0;font-size:14px;line-height:1.45;color:#5C5C58}
+.m{font:500 11px/1.3 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#5C5C58}
+.key{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;background:#F7F6F2;border:0;border-radius:7px;font-weight:500;font-size:14px;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.key:active{transform:translateY(1px)}
+.key.on{background:#141414;color:#F7F6F2;box-shadow:inset 0 -3px 0 #FF0033}
+.key.on .m{color:#F7F6F2}
+.key.pri{background:#141414;color:#F7F6F2}.key.sec{border:1px solid #CFCEC9}
+.plate{display:flex;flex-wrap:wrap;gap:2px;padding:2px;background:#111;border-radius:9px}
+.panel{background:#F7F6F2;border:1px solid #CFCEC9;border-radius:12px;box-shadow:0 2px 0 #CFCEC9;box-sizing:border-box}
+.oled{background:#0C0C0C;color:#F2F2EE;border-radius:10px;box-sizing:border-box}
+.oled .m{color:#A5A59F}
+.th{aspect-ratio:16/9;border-radius:6px;position:relative;overflow:hidden}
+.th svg{position:absolute;inset:0;width:100%;height:100%}
+.tapecard{display:flex;flex-direction:column;gap:10px;padding:14px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.tapecard.sel{outline:3px solid #141414;outline-offset:2px}
+.tape{height:96px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:36px}
+.reel{width:48px;height:48px;border-radius:50%;border:2px solid currentColor;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.reel i{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;box-sizing:border-box}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:6px;border:1px solid #CFCEC9;background:#F7F6F2;font:500 13px 'JetBrains Mono',monospace;cursor:pointer}
+.chip.on{background:#141414;color:#F7F6F2;border-color:#141414}
+.chip i{width:8px;height:8px;border-radius:50%;background:#CFCEC9}
+.chip.on i{background:#FF0033}
+.strip{flex:1 0 112px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 8px;border-right:1px solid #CFCEC9;text-align:center}
+.fd{position:relative;width:44px;height:140px;background:transparent;border:0;padding:0;cursor:pointer}
+.fd b{position:absolute;left:20px;top:0;bottom:0;width:4px;background:#141414;border-radius:2px}
+.fd i{position:absolute;left:7px;width:30px;height:18px;background:#F7F6F2;border:1px solid #141414;border-radius:3px;box-sizing:border-box;box-shadow:0 2px 3px rgba(0,0,0,.25);transition:bottom .15s}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:14px 18px;border-top:1px solid #CFCEC9}
+@media (prefers-reduced-motion: reduce){.fd i{transition:none}}
+</style>
+</helmet>
+<div style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 28px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<a href="Main.dc.html" aria-label="YouTube home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #141414">
+<span style="width: 46px; height: 32px; border-radius: 8px; background: #FF0033; box-shadow: 0 2px 0 #B00024; display: flex; align-items: center; justify-content: center"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="#fff"></path></svg></span>
+<span style="font-size: 21px; font-weight: 600; letter-spacing: -.02em">YouTube</span>
+<span class="m">AI–1</span>
+</a>
+<nav class="plate" aria-label="Main" style="margin-left: auto">
+<a class="key" href="Main.dc.html">Discover</a>
+<a class="key" href="Watch.dc.html">Watch</a>
+<a class="key on" href="Library.dc.html">Library</a>
+</nav>
+<button class="key" onClick="{{ toggleSound }}" aria-pressed="{{ soundPressed }}" style="border: 1px solid #CFCEC9"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="#141414" stroke-width="1.4" aria-hidden="true"><path d="M1 5h3l4-3v10L4 9H1z"></path><path d="M11 4.5q2 2.5 0 5M13 2.5q3.5 4.5 0 9"></path></svg>{{ soundLabel }}<span style="width: 8px; height: 8px; border-radius: 50%; background: {{ soundLed }}"></span></button>
+<button class="key" aria-label="Account" style="width: 48px; padding: 0; border-radius: 50%; border: 1px solid #CFCEC9"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#141414" stroke-width="1.4" aria-hidden="true"><circle cx="9" cy="6" r="3.2"></circle><path d="M2.5 16c1-3.4 3.4-5 6.5-5s5.5 1.6 6.5 5"></path></svg></button>
+</header>
+
+<section class="panel" style="padding: 20px; display: flex; flex-wrap: wrap; gap: 20px">
+<div class="oled" style="flex: 999 1 480px; min-width: 0; padding: 26px; display: flex; flex-direction: column; gap: 16px">
+<span class="m">Recall · Search everything you saved, liked or subscribed to</span>
+<h1 style="margin: 0; font-size: 15px; font-weight: 400; color: #A5A59F"><label for="recall">Describe it the way you remember it</label></h1>
+<input id="recall" type="text" value="{{ recallText }}" readonly="" style="width: 100%; min-width: 0; box-sizing: border-box; background: transparent; border: 0; border-bottom: 1px solid #3A3A38; color: #F2F2EE; font-size: 30px; font-weight: 300; letter-spacing: -.01em; padding: 6px 0 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span class="m" style="align-self: center">Try</span>
+<sc-for list="{{ recalls }}" as="r" hint-placeholder-count="3">
+<button onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="background: {{ r.bg }}; border: 1px solid #3A3A38; border-radius: 4px; padding: 6px 10px; color: #F2F2EE; font-size: 13px; cursor: pointer; min-height: 32px">{{ r.q }}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; border-top: 1px solid #3A3A38; padding-top: 16px">
+<span class="m" style="color: #6EA8FF">Found</span>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px">{{ found.title }}</span><span class="m">{{ found.where }}</span></div>
+<a class="key" href="Watch.dc.html" style="background: #E1002D; color: #fff">Play from {{ found.t }}</a>
+</div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 2px; background: #111; border-radius: 9px">
+<div style="background: #F7F6F2; border-radius: 7px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px"><span class="m">Saved</span><span style="font-size: 44px; font-weight: 300; line-height: 1">{{ savedCount }}</span></div>
+<div style="background: #F7F6F2; border-radius: 7px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px"><span class="m">Channels</span><span style="font-size: 44px; font-weight: 300; line-height: 1">38</span></div>
+<div style="background: #F7F6F2; border-radius: 7px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px"><span class="m">Playlists</span><span style="font-size: 44px; font-weight: 300; line-height: 1">{{ tapeCount }}</span></div>
+</div>
+</section>
+
+<section class="panel" style="display: flex; flex-direction: column">
+<div style="padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<span style="width: 10px; height: 10px; border-radius: 50%; background: #FF0033"></span>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span class="m">Catch-up · Since Monday</span><span style="font-size: 20px">12 uploads from 8 channels. 3 h 40 min in full, 14 min as a digest.</span></div>
+<a class="key" href="Watch.dc.html" style="background: #E1002D; color: #fff"><svg width="10" height="12" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="#fff"></path></svg>Play digest</a>
+<button class="key" onClick="{{ toggleCatch }}" aria-expanded="{{ catchOpen }}" style="border: 1px solid #CFCEC9">{{ catchLabel }}</button>
+</div>
+<sc-if value="{{ catchOpen }}" hint-placeholder-val="{{ false }}">
+<div>
+<sc-for list="{{ uploads }}" as="u" hint-placeholder-count="5">
+<div class="row" style="padding: 10px 20px">
+<span class="m" style="flex: 0 0 92px">{{ u.day }}</span>
+<span style="flex: 1 1 280px; min-width: 0; font-size: 15px">{{ u.title }}</span>
+<span class="m" style="flex: 0 0 160px">{{ u.ch }}</span>
+<span class="m" style="flex: 0 0 56px; text-align: right; color: #141414">{{ u.dur }}</span>
+<button class="key" onClick="{{ u.toggle }}" aria-pressed="{{ u.inDigest }}" style="min-height: 36px; border: 1px solid #CFCEC9; font-size: 12px">{{ u.label }}</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px; margin-right: auto"><span class="m">Playlists</span><h2>Some you fill by hand. Some fill themselves.</h2></div>
+<div class="plate" aria-label="Filter playlists">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+<button class="key {{ f.cls }}" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}">{{ f.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 20px">
+<sc-for list="{{ tapes }}" as="t" hint-placeholder-count="4">
+<button class="panel tapecard {{ t.cls }}" onClick="{{ t.pick }}" aria-pressed="{{ t.pressed }}">
+<span class="tape" style="background: {{ t.bg }}; color: {{ t.fg }}; width: 100%"><span class="reel"><i></i></span><span class="reel"><i></i></span></span>
+<span class="m" style="color: {{ t.kc }}">{{ t.kind }} · {{ t.countLabel }}</span>
+<span style="font-size: 17px; font-weight: 500">{{ t.name }}</span>
+<span style="font-size: 14px; line-height: 1.45; color: #5C5C58">{{ t.blurb }}</span>
+</button>
+</sc-for>
+</div>
+
+<div class="panel" style="padding: 20px; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px"><span class="m">Selected</span><h3 style="font-size: 22px; font-weight: 400">{{ sel.name }}</h3><span class="m" style="margin-left: auto; color: #141414">{{ sel.countLabel }}</span></div>
+<sc-if value="{{ sel.smart }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p>Rules. Turn one off to widen the playlist. It checks for new matches every morning.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ sel.rules }}" as="r" hint-placeholder-count="5">
+<button class="chip {{ r.cls }}" onClick="{{ r.toggle }}" aria-pressed="{{ r.pressed }}"><i></i>{{ r.label }}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><button class="key" onClick="{{ sync }}" style="background: #141414; color: #F7F6F2">{{ syncLabel }}</button><a class="key" href="Watch.dc.html" style="border: 1px solid #CFCEC9">Play all</a></div>
+</div>
+</sc-if>
+<sc-if value="{{ sel.manual }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p>{{ sel.blurb }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><button class="key" onClick="{{ makeSmart }}" style="background: #141414; color: #F7F6F2">Suggest rules from what is in it</button><a class="key" href="Watch.dc.html" style="border: 1px solid #CFCEC9">Play all</a></div>
+</div>
+</sc-if>
+</div>
+<div class="oled" style="flex: 1 1 320px; min-width: 0; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<span class="m">New playlist from a sentence</span>
+<label for="np" style="font-size: 14px; color: #A5A59F">Say what belongs on it</label>
+<input id="np" type="text" value="{{ newText }}" onChange="{{ onNew }}" style="min-height: 44px; background: transparent; border: 0; border-bottom: 1px solid #3A3A38; color: #F2F2EE; font-size: 18px; font-weight: 300">
+<button class="key" onClick="{{ create }}" style="background: #E1002D; color: #fff; align-self: flex-start">Draft the rules</button>
+</div>
+</div>
+</section>
+
+<section class="panel" style="display: flex; flex-direction: column">
+<div style="padding: 20px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px; margin-right: auto"><span class="m">Subscriptions · Mixer</span><h2>Set how much of each channel reaches Discover</h2></div>
+<span class="m">Click a fader to step it. M mutes without unsubscribing.</span>
+</div>
+<div style="display: flex; overflow-x: auto; border-top: 1px solid #CFCEC9">
+<sc-for list="{{ channels }}" as="c" hint-placeholder-count="8">
+<div class="strip">
+<span class="m" style="color: {{ c.newColor }}">{{ c.newLabel }}</span>
+<button class="fd" onClick="{{ c.step }}" aria-label="{{ c.aria }}"><b style="background: {{ c.rail }}"></b><i style="bottom: {{ c.pos }}px"></i></button>
+<span class="m" style="color: #141414">{{ c.levelLabel }}</span>
+<span style="font-size: 14px; font-weight: 500; color: {{ c.nameColor }}">{{ c.name }}</span>
+<button class="key {{ c.muteCls }}" onClick="{{ c.mute }}" aria-pressed="{{ c.muted }}" aria-label="Mute {{ c.name }}" style="width: 44px; padding: 0; border: 1px solid #CFCEC9">M</button>
+</div>
+</sc-for>
+<div class="strip" style="border-right: 0; justify-content: center"><span style="font-size: 44px; font-weight: 300; line-height: 1">+30</span><span class="m">More channels</span><button class="key" style="border: 1px solid #CFCEC9">Open all</button></div>
+</div>
+</section>
+
+<section class="panel" style="display: flex; flex-direction: column">
+<div style="padding: 20px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px; margin-right: auto"><span class="m">Watch later · {{ wlLeft }} need a decision</span><h2>Triaged, so the list gets shorter</h2></div>
+<sc-if value="{{ hasCleared }}" hint-placeholder-val="{{ false }}"><button class="key" onClick="{{ undoWl }}" style="border: 1px solid #CFCEC9">{{ clearedLabel }} · Undo</button></sc-if>
+</div>
+<sc-for list="{{ wl }}" as="w" hint-placeholder-count="4">
+<div class="row">
+<div class="th" style="flex: 0 0 112px; background: {{ w.bg }}"><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M30 62h100" stroke="{{ w.fg }}" stroke-width="1.4"></path><circle cx="80" cy="40" r="14" fill="none" stroke="{{ w.fg }}" stroke-width="1.4"></circle><circle cx="80" cy="40" r="4" fill="#FF0033"></circle></svg></div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span class="m" style="color: {{ w.kc }}">{{ w.reason }}</span><h3>{{ w.title }}</h3><p>{{ w.meta }}</p></div>
+<button class="key {{ w.actCls }}" onClick="{{ w.act }}">{{ w.action }}</button>
+<button class="key" onClick="{{ w.keep }}" style="border: 1px solid #CFCEC9">Keep</button>
+</div>
+</sc-for>
+<sc-if value="{{ wlDone }}" hint-placeholder-val="{{ false }}"><div class="row"><span style="font-size: 16px">All decided. 13 videos left in Watch later, none stale.</span></div></sc-if>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+const RECALLS = [
+  { q: 'the guy who walked across Japan', title: 'Walking the length of Japan, part 1', where: 'The Long Walk · in your Japan trip 2027 playlist', t: '12:30' },
+  { q: 'bread with no kneading', title: 'Bread with no kneading', where: 'Flour Hour · liked in March', t: '03:05' },
+  { q: 'that housing explainer with the maps', title: 'The housing shortage, explained', where: 'Paper Trail · in Watch later since October', t: '08:40' }
+];
+const UPLOADS = [
+  { day: 'Today', title: 'This week in five minutes', ch: 'Daily Brief', dur: '5:02' },
+  { day: 'Yesterday', title: 'The 20-minute weeknight ramen', ch: 'Kitchen Notes', dur: '18:05' },
+  { day: 'Tue', title: 'Why bridges sway, and why it is fine', ch: 'Small Engineering', dur: '14:20' },
+  { day: 'Tue', title: 'Sketch: the group chat', ch: 'Two Chairs', dur: '4:44' },
+  { day: 'Mon', title: 'Walking the length of Japan, part 3', ch: 'The Long Walk', dur: '41:10' }
+];
+const TAPES = [
+  { id: 1, name: 'Weeknight cooking', smart: true, shared: false, bg: '#B88A4A', fg: '#141414', base: 9, blurb: 'Dinner in under 30 minutes, from channels you trust.', rules: ['Cooking', 'Under 30 min', 'From subscriptions', 'Last 3 months', 'No Shorts'] },
+  { id: 2, name: 'Learn something, under 15', smart: true, shared: false, bg: '#1F2A44', fg: '#F2F2EE', base: 14, blurb: 'Explainers you can finish on a coffee break.', rules: ['Education or Science', 'Under 15 min', 'Any channel', 'This month', 'Liked by people like you'] },
+  { id: 3, name: 'Japan trip 2027', smart: false, shared: false, bg: '#8C8C8C', fg: '#141414', base: 27, blurb: 'Three videos cover the same rail pass. Keep the clearest one?' },
+  { id: 4, name: 'Movie night', smart: false, shared: true, bg: '#0C0C0C', fg: '#F2F2EE', base: 12, blurb: 'Shared with 2. Ordered so nobody has seen more than one of the next three.' }
+];
+const CHANNELS = [
+  { name: 'Daily Brief', n: 1, level: 4 }, { name: 'Kitchen Notes', n: 2, level: 3 }, { name: 'Small Engineering', n: 1, level: 3 },
+  { name: 'The Long Walk', n: 1, level: 2 }, { name: 'Two Chairs', n: 2, level: 2 }, { name: 'Paper Trail', n: 0, level: 2 },
+  { name: 'Court Vision', n: 0, level: 1 }, { name: 'Night Sky Notes', n: 0, level: 1 }
+];
+const WL = [
+  { id: 1, reason: 'Answers something you searched on Tuesday', kc: '#C40024', title: 'The housing shortage, explained', meta: 'Paper Trail · 31 min', action: 'Play from 08:40', primary: true, bg: '#1F2A44', fg: '#F2F2EE' },
+  { id: 2, reason: '48 min in full · 11 min condensed', kc: '#5C5C58', title: 'A full day on the Trans-Siberian', meta: 'The Long Walk · saved 3 weeks ago', action: 'Play condensed', primary: false, bg: '#D6D5D0', fg: '#141414' },
+  { id: 3, reason: 'Outdated · The channel posted a 2026 version', kc: '#5C5C58', title: 'Best budget phones of 2024', meta: 'Tech Desk · saved 14 months ago', action: 'Swap for the new one', primary: false, bg: '#8C8C8C', fg: '#141414' },
+  { id: 4, reason: 'Covered by a video you already finished', kc: '#5C5C58', title: 'Sharpening a kitchen knife', meta: 'Kitchen Notes · saved 8 months ago', action: 'Remove', primary: false, bg: '#B88A4A', fg: '#141414' }
+];
+const LEVELS = [0, 25, 50, 75, 100];
+const NEW_RULES = ['From your words', 'Under 20 min', 'Any channel', 'This year', 'No Shorts'];
+
+const SND = (() => {
+  let ctx = null, out = null, nb = null;
+  const init = () => {
+    if (!ctx) {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      ctx = new C();
+      out = ctx.createGain(); out.gain.value = 0.35; out.connect(ctx.destination);
+      nb = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.05), ctx.sampleRate);
+      const d = nb.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  };
+  const env = (g, t, peak, dur) => { g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); };
+  const tone = (f, dur, type, peak, at, f2) => {
+    const t = ctx.currentTime + 0.005 + (at || 0);
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    env(g, t, peak, dur); o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.02);
+  };
+  const click = (f, dur, peak, at) => {
+    const t = ctx.currentTime + 0.005 + (at || 0);
+    const src = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = nb; bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = 4;
+    env(g, t, peak, dur); src.connect(bp); bp.connect(g); g.connect(out); src.start(t); src.stop(t + dur + 0.02);
+  };
+  const KIT = {
+    tick: (v) => { click(2200 + v * 450, 0.012, 0.9); tone(3000 + v * 350, 0.006, 'square', 0.05); },
+    thunk: () => { tone(160, 0.08, 'sine', 0.8, 0, 70); click(600, 0.025, 0.5); },
+    radio: () => { click(1600, 0.01, 0.8); tone(1100, 0.012, 'triangle', 0.3); click(3200, 0.008, 0.6, 0.03); tone(2100, 0.01, 'triangle', 0.18, 0.03); },
+    on: () => { tone(880, 0.035, 'sine', 0.3); tone(1320, 0.05, 'sine', 0.3, 0.05); },
+    off: () => { tone(1320, 0.035, 'sine', 0.3); tone(880, 0.05, 'sine', 0.3, 0.05); },
+    press: () => { click(1300, 0.025, 1); tone(520, 0.03, 'triangle', 0.35); },
+    clip: () => { click(2600, 0.01, 0.8); tone(1760, 0.09, 'sine', 0.25, 0.02); }
+  };
+  return {
+    play: (k, v) => { try { if (!init()) return; (KIT[k] || KIT.tick)(v || 0); } catch (e) {} },
+    get: () => { try { return localStorage.getItem('yt-ai1-sound') !== 'off'; } catch (e) { return true; } },
+    set: (on) => { try { localStorage.setItem('yt-ai1-sound', on ? 'on' : 'off'); } catch (e) {} }
+  };
+})();
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sound: SND.get(), recall: 0, catchOpen: false, digestOff: [], filter: 'all', sel: 1, ruleOff: {}, synced: false, extra: [], newText: 'Stretching routines I can do at my desk', levels: CHANNELS.map((c) => c.level), muted: [], cleared: [], made: [] };
+  }
+  componentDidMount() { this.snap = { ...this.state }; }
+  componentDidUpdate() {
+    const s = this.state;
+    const p = this.snap;
+    this.snap = { ...s };
+    if (!p) return;
+    if (!s.sound || p.sound !== s.sound) return;
+    const offCount = (o) => Object.keys(o).reduce((a, k) => a + o[k].length, 0);
+    if (s.extra.length > p.extra.length || s.made.length > p.made.length || (s.synced && !p.synced)) { SND.play('press'); return; }
+    const li = s.levels.findIndex((v, i) => v !== p.levels[i]);
+    if (li >= 0) { SND.play(s.levels[li] < p.levels[li] ? 'thunk' : 'tick', s.levels[li]); return; }
+    if (s.muted.length !== p.muted.length) { SND.play(s.muted.length > p.muted.length ? 'off' : 'on'); return; }
+    if (s.cleared.length !== p.cleared.length) { SND.play(s.cleared.length > p.cleared.length ? 'thunk' : 'press'); return; }
+    if (s.ruleOff !== p.ruleOff) { SND.play(offCount(s.ruleOff) > offCount(p.ruleOff) ? 'off' : 'on'); return; }
+    if (s.digestOff.length !== p.digestOff.length) { SND.play(s.digestOff.length > p.digestOff.length ? 'off' : 'on'); return; }
+    if (p.recall !== s.recall || p.filter !== s.filter || p.sel !== s.sel) { SND.play('radio'); return; }
+    if (p.catchOpen !== s.catchOpen) { SND.play(s.catchOpen ? 'on' : 'off'); }
+  }
+  renderVals() {
+    const s = this.state;
+    const allTapes = TAPES.map((t) => (s.made.indexOf(t.id) >= 0 ? { ...t, smart: true, rules: ['Japan', 'Travel', 'Under 25 min', 'Any channel', 'Last 2 years'] } : t)).concat(s.extra);
+    const count = (t) => { const off = (s.ruleOff[t.id] || []).length; return t.base + off * 6; };
+    const shown = allTapes.filter((t) => s.filter === 'all' || (s.filter === 'smart' ? t.smart : s.filter === 'manual' ? !t.smart && !t.shared : t.shared));
+    const tapes = shown.map((t) => ({ ...t, countLabel: count(t) + ' videos', kind: t.smart ? 'Self-updating' : t.shared ? 'Shared' : 'By hand', kc: t.smart ? '#C40024' : '#5C5C58',
+      cls: s.sel === t.id ? 'sel' : '', pressed: s.sel === t.id ? 'true' : 'false', pick: () => this.setState({ sel: t.id, synced: false }) }));
+    const selT = allTapes.find((t) => t.id === s.sel) || allTapes[0];
+    const offs = s.ruleOff[selT.id] || [];
+    const sel = { name: selT.name, blurb: selT.blurb, smart: !!selT.smart, manual: !selT.smart, countLabel: count(selT) + ' videos',
+      rules: (selT.rules || []).map((r) => { const on = offs.indexOf(r) < 0; return { label: r, cls: on ? 'on' : '', pressed: on ? 'true' : 'false',
+        toggle: () => this.setState({ ruleOff: { ...s.ruleOff, [selT.id]: on ? offs.concat(r) : offs.filter((x) => x !== r) }, synced: false }) }; }) };
+    const channels = CHANNELS.map((c, i) => {
+      const muted = s.muted.indexOf(i) >= 0;
+      const lv = muted ? 0 : s.levels[i];
+      return { name: c.name, newLabel: muted ? 'Muted' : c.n ? '● ' + c.n + ' new' : '○ Quiet', newColor: c.n && !muted ? '#C40024' : '#5C5C58',
+        pos: Math.round((LEVELS[lv] / 100) * 122), levelLabel: String(LEVELS[lv]).padStart(2, '0'), rail: muted ? '#8C8C8C' : '#141414', nameColor: muted ? '#5C5C58' : '#141414',
+        aria: c.name + ' level ' + LEVELS[lv] + '. Click to step.', muted: muted ? 'true' : 'false', muteCls: muted ? 'on' : '',
+        step: () => { const lv2 = s.levels.slice(); lv2[i] = (lv2[i] + 1) % LEVELS.length; this.setState({ levels: lv2, muted: s.muted.filter((x) => x !== i) }); },
+        mute: () => this.setState({ muted: muted ? s.muted.filter((x) => x !== i) : s.muted.concat(i) }) };
+    });
+    const wlRows = WL.filter((w) => s.cleared.indexOf(w.id) < 0);
+    const clear = (id) => () => this.setState({ cleared: s.cleared.concat(id) });
+    const filters = [['all', 'All'], ['smart', 'Self-updating'], ['manual', 'By hand'], ['shared', 'Shared']].map(([id, label]) => ({ label, cls: s.filter === id ? 'on' : '', pressed: s.filter === id ? 'true' : 'false', pick: () => this.setState({ filter: id }) }));
+    return {
+      soundLabel: s.sound ? 'Sound on' : 'Sound off',
+      soundPressed: s.sound ? 'true' : 'false',
+      soundLed: s.sound ? '#FF0033' : '#CFCEC9',
+      toggleSound: () => { const on = !s.sound; SND.set(on); this.setState({ sound: on }); if (on) SND.play('on'); },
+      recallText: RECALLS[s.recall].q,
+      recalls: RECALLS.map((r, i) => ({ q: r.q, bg: i === s.recall ? '#3A3A38' : 'transparent', pressed: i === s.recall ? 'true' : 'false', pick: () => this.setState({ recall: i }) })),
+      found: RECALLS[s.recall],
+      savedCount: 214 - s.cleared.length,
+      tapeCount: allTapes.length,
+      catchOpen: s.catchOpen,
+      catchLabel: s.catchOpen ? 'Hide uploads' : 'Choose what goes in',
+      toggleCatch: () => this.setState({ catchOpen: !s.catchOpen }),
+      uploads: UPLOADS.map((u, i) => { const inD = s.digestOff.indexOf(i) < 0; return { ...u, inDigest: inD ? 'true' : 'false', label: inD ? 'In digest' : 'Left out',
+        toggle: () => this.setState({ digestOff: inD ? s.digestOff.concat(i) : s.digestOff.filter((x) => x !== i) }) }; }),
+      filters, tapes, sel,
+      syncLabel: s.synced ? 'Up to date · 3 added' : 'Check for new matches',
+      sync: () => this.setState({ synced: true }),
+      makeSmart: () => this.setState({ made: s.made.concat(selT.id) }),
+      newText: s.newText,
+      onNew: (e) => this.setState({ newText: e.target.value }),
+      create: () => { const id = 100 + s.extra.length; const name = s.newText.trim() || 'New playlist';
+        this.setState({ extra: s.extra.concat({ id, name: name.length > 34 ? name.slice(0, 32) + '…' : name, smart: true, shared: false, bg: '#FF0033', fg: '#FFFFFF', base: 7, blurb: 'Drafted from your sentence. Adjust the rules below.', rules: NEW_RULES }), sel: id, filter: 'all', synced: false }); },
+      channels,
+      wl: wlRows.map((w) => ({ ...w, act: clear(w.id), keep: clear(w.id), actCls: w.primary ? 'pri' : 'sec'})),
+      wlLeft: wlRows.length,
+      wlDone: wlRows.length === 0,
+      hasCleared: s.cleared.length > 0,
+      clearedLabel: s.cleared.length + ' decided',
+      undoWl: () => this.setState({ cleared: s.cleared.slice(0, -1) })
+    };
+  }
+}
+</script>
+</body>
+</html>
